@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodSight case study — Lâm Trung Hiếu</title>
+<meta name="description" content="FloodSight: real-time flood map, community reports and flood-aware routing for Ho Chi Minh City. Graduation thesis graded 10/10, team of 2.">
+<link rel="canonical" href="https://hieuisme12.github.io/floodsight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FloodSight case study — Lâm Trung Hiếu">
+<meta property="og:description" content="Real-time flood map, community reports and flood-aware routing for HCMC. Thesis graded 10/10.">
+<meta property="og:image" content="https://hieuisme12.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2313293D'/><path d='M6 22h6v-6h8v-6h6' stroke='%23F08A24' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css?v=9">
+<script>try{var l=localStorage.getItem('lang');if(l==='vi'||l==='en'){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}</script>
+</head>
+<body class="case">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="vi">Chuyển đến nội dung</span></a>
+
+<header class="nav solid">
+  <a class="brand" href="./" aria-label="Lâm Trung Hiếu, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22h6v-6h8v-6h6" /></svg>
+    <span>hieuisme12</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="./#projects"><span lang="en">← All projects</span><span lang="vi">← Tất cả dự án</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+  </div>
+</header>
+
+<main id="main" class="wrap case-main">
+  <header class="case-head">
+    <p class="venue"><span lang="en">Case study · graduation thesis · 2025</span><span lang="vi">Case study · khóa luận tốt nghiệp · 2025</span></p>
+    <h1>FloodSight</h1>
+    <p class="lede"><span lang="en">A flood map for Ho Chi Minh City that shows where streets are under water right now and routes drivers around them.</span><span lang="vi">Bản đồ ngập cho TP.HCM: cho biết tuyến đường nào đang ngập và chỉ đường né những đoạn đó.</span></p>
+    <dl class="facts case-facts">
+      <div><dt><span lang="en">Team</span><span lang="vi">Nhóm</span></dt><dd><span lang="en">2 people</span><span lang="vi">2 người</span></dd></div>
+      <div><dt><span lang="en">My role</span><span lang="vi">Vai trò</span></dt><dd><span lang="en">Frontend, backend, code review</span><span lang="vi">Frontend, backend, review code</span></dd></div>
+      <div><dt><span lang="en">Result</span><span lang="vi">Kết quả</span></dt><dd><span lang="en">Thesis graded 10/10 (4.0/4.0) · paper at SSRC 2026</span><span lang="vi">Khóa luận đạt 10/10 (4.0/4.0) · bài báo tại SSRC 2026</span></dd></div>
+    </dl>
+    <p class="links case-links">
+      <a class="btn primary" href="https://kltn-007-flood-watch-fe.vercel.app" target="_blank" rel="noopener"><span lang="en">Open the web app</span><span lang="vi">Mở web app</span></a>
+      <a class="btn" href="https://kltn-007-flood-watch-admin-fe.vercel.app" target="_blank" rel="noopener"><span lang="en">Admin portal</span><span lang="vi">Trang quản trị</span></a>
+      <a class="btn" href="https://github.com/hieuisme12/KLTN-007-FloodWatch-FE" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="vi">Mã nguồn</span></a>
+    </p>
+  </header>
+
+  <section aria-labelledby="p-h">
+    <h2 id="p-h"><span lang="en">Problem</span><span lang="vi">Vấn đề</span></h2>
+    <p><span lang="en">Heavy rain and high tide flood dozens of HCMC streets every rainy season. Navigation apps don't know which streets are flooded, so drivers find out when they reach the water. Official flood lists are static and sensors alone don't cover the city.</span><span lang="vi">Mỗi mùa mưa, mưa lớn kết hợp triều cường làm ngập hàng chục tuyến đường ở TP.HCM. Ứng dụng dẫn đường không biết đoạn nào đang ngập, nên người đi đường chỉ phát hiện khi đã tới nơi. Danh sách điểm ngập chính thức thì cố định, còn cảm biến không phủ hết thành phố.</span></p>
+  </section>
+
+  <section aria-labelledby="a-h">
+    <h2 id="a-h"><span lang="en">Approach</span><span lang="vi">Giải pháp</span></h2>
+    <ol class="pipe">
+      <li><b><span lang="en">Sense</span><span lang="vi">Cảm biến</span></b><code>ESP32 · LoRa · MQTT</code><span class="pd"><span lang="en">Water-level sensors at known flood points.</span><span lang="vi">Cảm biến mực nước tại các điểm hay ngập.</span></span></li>
+      <li><b><span lang="en">Verify</span><span lang="vi">Xác thực</span></b><code>crowdsourcing · PostGIS</code><span class="pd"><span lang="en">Citizen reports with photos, cross-checked against sensors and nearby reports.</span><span lang="vi">Báo cáo kèm ảnh từ người dân, đối chiếu với cảm biến và các báo cáo lân cận.</span></span></li>
+      <li><b><span lang="en">Route</span><span lang="vi">Định tuyến</span></b><code>AMC-A*</code><span class="pd"><span lang="en">Routing that blocks deep water and penalises shallow water.</span><span lang="vi">Thuật toán chặn đoạn ngập sâu và tăng chi phí đoạn ngập nông.</span></span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="f-h">
+    <h2 id="f-h"><span lang="en">What we shipped</span><span lang="vi">Sản phẩm</span></h2>
+    <ul class="feat">
+      <li><b><span lang="en">Live flood map</span><span lang="vi">Bản đồ ngập trực tiếp</span></b><span lang="en">Mapbox map with a 5-level depth scale, from under 10 cm to over 50 cm.</span><span lang="vi">Bản đồ Mapbox với thang 5 mức độ sâu, từ dưới 10 cm đến trên 50 cm.</span></li>
+      <li><b><span lang="en">Community reports</span><span lang="vi">Báo cáo cộng đồng</span></b><span lang="en">Report a flooded street with a photo; moderators confirm it in the admin portal.</span><span lang="vi">Báo điểm ngập kèm ảnh; quản trị viên duyệt trên trang quản trị.</span></li>
+      <li><b><span lang="en">Flood-aware routing</span><span lang="vi">Tìm đường tránh ngập</span></b><span lang="en">Routes that avoid streets above the safe depth.</span><span lang="vi">Chỉ đường né các đoạn vượt mức ngập an toàn.</span></li>
+      <li><b><span lang="en">Alerts</span><span lang="vi">Cảnh báo</span></b><span lang="en">Emergency alerts on the web and via a linked Telegram account.</span><span lang="vi">Cảnh báo khẩn trên web và qua tài khoản Telegram đã liên kết.</span></li>
+      <li><b><span lang="en">Mobile app</span><span lang="vi">Ứng dụng di động</span></b><span lang="en">Expo app sharing code with the web through a monorepo package.</span><span lang="vi">Ứng dụng Expo dùng chung code với web qua package trong monorepo.</span></li>
+      <li><b><span lang="en">Accounts &amp; i18n</span><span lang="vi">Tài khoản &amp; đa ngôn ngữ</span></b><span lang="en">OTP and Google sign-in, Vietnamese and English UI, a help chatbot.</span><span lang="vi">Đăng nhập OTP và Google, giao diện Việt/Anh, chatbot hỗ trợ.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="r-h">
+    <h2 id="r-h"><span lang="en">My part</span><span lang="vi">Phần việc của mình</span></h2>
+    <ul class="plain">
+      <li><span lang="en">Built frontend features on the web app and admin portal, and backend APIs.</span><span lang="vi">Phát triển tính năng frontend cho web app và trang quản trị, cùng các API backend.</span></li>
+      <li><span lang="en">Reviewed the team's code before merge.</span><span lang="vi">Review code của nhóm trước khi merge.</span></li>
+      <li><span lang="en">Co-authored the SSRC 2026 paper on the sensor + crowdsourcing pipeline.</span><span lang="vi">Đồng tác giả bài báo SSRC 2026 về hệ thống kết hợp cảm biến và crowdsourcing.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-h">
+    <h2 id="s-h"><span lang="en">Stack</span><span lang="vi">Công nghệ</span></h2>
+    <ul class="stack"><li>React 18</li><li>Vite 7</li><li>Tailwind CSS</li><li>PrimeReact</li><li>Mapbox GL</li><li>Recharts</li><li>Expo SDK 54</li><li>Capacitor</li><li>i18next</li><li>PostGIS</li><li>ESP32 · LoRa · MQTT</li></ul>
+  </section>
+
+  <p class="case-next"><a class="btn" href="https://ssrc.fit.iuh.edu.vn/conf/article/view/276" target="_blank" rel="noopener"><span lang="en">Read the paper</span><span lang="vi">Đọc bài báo</span></a> <a class="btn" href="./#projects"><span lang="en">Back to projects</span><span lang="vi">Quay lại dự án</span></a></p>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Lâm Trung Hiếu · GitHub Pages</p>
+</footer>
+<script>
+(function(){var r=document.documentElement;function set(l){r.dataset.lang=l;r.lang=l;document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l));});try{localStorage.setItem('lang',l);}catch(e){}}
+set(r.dataset.lang||'en');document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.setLang);});});})();
+</script>
+</body>
+</html>

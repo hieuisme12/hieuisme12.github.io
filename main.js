@@ -542,4 +542,24 @@ if (renderer) {
   resize();
   setEnds(start, goal);
   frame();
+} else {
+  // no WebGL: draw the same streets and rivers as a flat SVG so the hero is never empty
+  root.classList.add('no-webgl');
+  const d = xz => xz.map(([x, z], i) => (i ? 'L' : 'M') + x.toFixed(2) + ' ' + z.toFixed(2)).join('');
+  let svg = `<svg viewBox="${MAP.x0} ${MAP.z0} ${W} ${D}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematic map of central Ho Chi Minh City"><rect x="${MAP.x0}" y="${MAP.z0}" width="${W}" height="${D}" rx="0.6" fill="#F3F6F8" stroke="#13293D" stroke-width="0.15"/>`;
+  WATER.forEach((w, i) => { svg += `<path d="${d(w.p.map(proj))}" fill="none" stroke="${i ? '#4B93C6' : '#2B7DB8'}" stroke-width="${w.w}" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  ROADS.forEach(r => { svg += `<path d="${d(r.xz)}" fill="none" stroke="${r.flood != null ? '#FF9800' : '#7F93A3'}" stroke-width="${r.c ? 0.32 : 0.22}" stroke-linecap="round" stroke-linejoin="round"${r.tunnel ? ' stroke-dasharray="0.4 0.3"' : ''}/>`; });
+  const fb = document.createElement('div');
+  fb.className = 'fallback-map'; fb.innerHTML = svg + '</svg>';
+  document.querySelector('.hero').prepend(fb);
+  setEnds(start, goal);
 }
+
+// contact: copy the address, falling back to showing it if the clipboard is blocked
+const copyBtn = document.getElementById('copy-email');
+if (copyBtn) copyBtn.addEventListener('click', async () => {
+  const before = copyBtn.innerHTML;
+  try { await navigator.clipboard.writeText(copyBtn.dataset.email); copyBtn.textContent = root.dataset.lang === 'vi' ? 'Đã sao chép' : 'Copied'; }
+  catch { copyBtn.textContent = copyBtn.dataset.email; }
+  setTimeout(() => { copyBtn.innerHTML = before; }, 1800);
+});
